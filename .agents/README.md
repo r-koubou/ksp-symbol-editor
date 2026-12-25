@@ -1,12 +1,16 @@
 ## フォルダ階層
 
 ```
-├── apps                                    # 成果物のエディタを配置するディレクトリ
-└── docs
+├── AGENTS.md                               # シンボルデータとアプリケーションの仕様
+├── apps
+│   └── symbol-editor                       # アプリケーション
+└── .agents
     ├── contexts
-    │   ├── archives                        # 過去分のセッションのコンテキストのアーカイブ(YYYY-MM-DD.md 形式で保存。AI側からの参照は不要)
-    │   │   └── YYYY-MM-DD.md
-    │   └── progress.md                     # 現在のセッションのコンテキスト
+    │   ├── archives                        # 過去分のセッションのコンテキストのアーカイブ(YYYY-MM-DD.md 形式で保存。AI側からの参照は不要)
+    │   │   └── YYYY-MM-DD.md
+    │   └── progress.md                     # 現在のセッションのコンテキスト
+    ├── tasks
+    │   └── current.md                      # 現在のタスク作業内容
     └── README.md                           # このファイル
 ```
 
