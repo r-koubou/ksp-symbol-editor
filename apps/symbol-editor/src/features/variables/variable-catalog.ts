@@ -1,4 +1,4 @@
-import { parseDocument } from 'yaml';
+import { parseDocument, Scalar, stringify } from 'yaml';
 
 export interface VariableSymbol {
   id: string;
@@ -12,6 +12,8 @@ export interface VariableCatalog {
   formatVersion: string;
   variables: VariableSymbol[];
 }
+
+export const DEFAULT_FORMAT_VERSION = '1.0.0';
 
 /** YAML が変数シンボルのスキーマに従っていないときのエラー */
 export class CatalogFormatError extends Error {
@@ -74,6 +76,38 @@ export function parseVariableCatalog(text: string): VariableCatalog {
   return { formatVersion, variables };
 }
 
+export function serializeVariableCatalog(catalog: VariableCatalog): string {
+  const root = {
+    FormatVersion: catalog.formatVersion,
+    Data: catalog.variables.map((variable) => ({
+      Id: variable.id,
+      Name: variable.name,
+      BuiltIn: variable.builtIn,
+      Description: toDescriptionScalar(variable.description),
+      BuiltIntoVersion: variable.builtIntoVersion,
+    })),
+  };
+  return stringify(root, {
+    // 読み込み側の YamlDotNet は YAML 1.1 なので、yes や on などもクォートする
+    schema: 'yaml-1.1',
+    singleQuote: true,
+    // 長い行を折り返さない
+    lineWidth: 0,
+    // 同じ値が複数あってもアンカーを使わない
+    aliasDuplicateObjects: false,
+  });
+}
+
+export function createVariable(): VariableSymbol {
+  return {
+    id: crypto.randomUUID(),
+    name: '',
+    builtIn: true,
+    description: '',
+    builtIntoVersion: 'N/A',
+  };
+}
+
 export function filterVariablesByName(
   variables: VariableSymbol[],
   query: string,
@@ -81,6 +115,13 @@ export function filterVariablesByName(
   const normalized = query.trim().toLowerCase();
   if (normalized === '') return variables;
   return variables.filter((v) => v.name.toLowerCase().includes(normalized));
+}
+
+/** Description は、空なら `""`、それ以外はブロック形式 (`|-`) で出力する */
+function toDescriptionScalar(description: string): Scalar<string> {
+  const scalar = new Scalar(description);
+  scalar.type = description === '' ? Scalar.QUOTE_DOUBLE : Scalar.BLOCK_LITERAL;
+  return scalar;
 }
 
 function readVariable(
