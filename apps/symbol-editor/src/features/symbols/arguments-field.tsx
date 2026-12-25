@@ -12,6 +12,8 @@ interface ArgumentsFieldProps<A extends SymbolArgument> {
   value: A[];
   onChange: (value: A[]) => void;
   create: () => A;
+  /** データ型の入力欄で、KSPCompiler が解釈できない型を警告する */
+  warnCompilerTypes?: boolean;
   /** 引数の名前の横に表示する補足 */
   note?: (argument: A) => string;
   ExtraFields?: ComponentType<ArgumentExtraFieldsProps<A>>;
@@ -23,6 +25,7 @@ export function ArgumentsField<A extends SymbolArgument>({
   value,
   onChange,
   create,
+  warnCompilerTypes,
   note,
   ExtraFields,
 }: ArgumentsFieldProps<A>) {
@@ -115,6 +118,7 @@ export function ArgumentsField<A extends SymbolArgument>({
         <ArgumentDialog
           initial={value[editingIndex] ?? create()}
           ExtraFields={ExtraFields}
+          warnCompilerTypes={warnCompilerTypes}
           isNew={editingIndex === value.length}
           onSubmit={(argument) => {
             onChange(value.toSpliced(editingIndex, 1, argument));

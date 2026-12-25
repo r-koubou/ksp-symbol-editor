@@ -25,6 +25,7 @@ interface ArgumentDialogProps<A extends SymbolArgument> {
   isNew: boolean;
   onSubmit: (argument: A) => void;
   onClose: () => void;
+  warnCompilerTypes?: boolean;
   /** 種類に固有の入力欄 */
   ExtraFields?: ComponentType<ArgumentExtraFieldsProps<A>>;
 }
@@ -34,6 +35,7 @@ export function ArgumentDialog<A extends SymbolArgument>({
   isNew,
   onSubmit,
   onClose,
+  warnCompilerTypes,
   ExtraFields,
 }: ArgumentDialogProps<A>) {
   const [draft, setDraft] = useState(initial);
@@ -84,6 +86,7 @@ export function ArgumentDialog<A extends SymbolArgument>({
             value={draft.dataType}
             onChange={(value) => setDraft({ ...draft, dataType: value })}
             showErrors={submitted}
+            warnCompilerTypes={warnCompilerTypes}
           />
           {ExtraFields && (
             <ExtraFields

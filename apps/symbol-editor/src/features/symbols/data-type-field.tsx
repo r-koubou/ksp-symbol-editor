@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { CompilerTypeWarning } from './compiler-type-warning';
 import {
   DATA_TYPES,
   findUnknownDataTypes,
@@ -15,6 +16,8 @@ interface DataTypeFieldProps {
   value: string;
   onChange: (value: string) => void;
   showErrors: boolean;
+  /** KSPCompiler が解釈できない型を警告する */
+  warnCompilerTypes?: boolean;
 }
 
 /** データ型の入力欄。直接入力とチェックボックスのどちらでも指定できる */
@@ -23,6 +26,7 @@ export function DataTypeField({
   value,
   onChange,
   showErrors,
+  warnCompilerTypes = false,
 }: DataTypeFieldProps) {
   const id = useId();
   const selected = splitDataTypes(value);
@@ -49,6 +53,7 @@ export function DataTypeField({
           Not a known data type: {unknown.join(', ')}
         </p>
       )}
+      {warnCompilerTypes && <CompilerTypeWarning value={value} />}
       <div className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-md border p-3 sm:grid-cols-3">
         {DATA_TYPES.map((type) => (
           <div key={type.value} className="flex items-center gap-2">

@@ -16,6 +16,7 @@ export function CommandFields({
         value={draft.returnType}
         onChange={(returnType) => onChange({ returnType })}
         showErrors={showErrors}
+        warnCompilerTypes
       />
       <ArgumentsField
         label="Arguments"

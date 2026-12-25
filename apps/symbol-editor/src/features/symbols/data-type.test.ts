@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  findTypesIgnoredByCompiler,
   findUnknownDataTypes,
   normalizeDataTypes,
   toggleDataType,
@@ -23,6 +24,18 @@ describe('data types', () => {
       'int',
       'I|S',
       'V[]',
+    ]);
+  });
+
+  it('finds types that KSPCompiler ignores', () => {
+    expect(
+      findTypesIgnoredByCompiler('V||I||R||S||B||P||K||I[]||R[]||S[]||*'),
+    ).toEqual([]);
+    expect(findTypesIgnoredByCompiler('I||B[]||K[]||ui_*||ui_label')).toEqual([
+      'B[]',
+      'K[]',
+      'ui_*',
+      'ui_label',
     ]);
   });
 });

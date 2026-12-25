@@ -16,6 +16,20 @@ export const DATA_TYPES = [
 ];
 
 const SEPARATOR = '||';
+/** KSPCompiler の DataTypeUtility.TryGuessFromTypeString が解釈できる表記 */
+const COMPILER_TYPES = new Set([
+  'V',
+  'I',
+  'R',
+  'S',
+  'B',
+  'P',
+  'K',
+  'I[]',
+  'R[]',
+  'S[]',
+  '*',
+]);
 const KNOWN_TYPES = new Set(DATA_TYPES.map(({ value }) => value));
 
 /** `I||S[]` のような表記を個々のデータ型に分ける */
@@ -45,4 +59,13 @@ export function findUnknownDataTypes(text: string): string[] {
   return splitDataTypes(text).filter(
     (type) => !KNOWN_TYPES.has(type) && !/^ui_\w+$/.test(type),
   );
+}
+
+/**
+ * KSPCompiler が無視するデータ型を返す。
+ * 対象は ReturnType、VariableType、ui-type の初期化引数。
+ * command と callback の引数では、KSPCompiler は `ui_*` なども受け付ける。
+ */
+export function findTypesIgnoredByCompiler(text: string): string[] {
+  return splitDataTypes(text).filter((type) => !COMPILER_TYPES.has(type));
 }

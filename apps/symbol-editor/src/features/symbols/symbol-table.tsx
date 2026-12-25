@@ -88,7 +88,7 @@ export function SymbolTable<T extends SymbolBase>({
               <TableCell className="align-top">
                 {symbol.builtIn ? 'Yes' : 'No'}
               </TableCell>
-              <TableCell className="align-top whitespace-normal">
+              <TableCell className="align-top">
                 {symbol.builtIntoVersion}
               </TableCell>
               <TableCell className="min-w-64 align-top whitespace-pre-line text-muted-foreground">
