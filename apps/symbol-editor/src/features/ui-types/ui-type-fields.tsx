@@ -5,6 +5,7 @@ import {
 } from '@/components/ui/native-select';
 import { ArgumentsField } from '../symbols/arguments-field';
 import { CheckboxField } from '../symbols/checkbox-field';
+import { CompilerTypeWarning } from '../symbols/compiler-type-warning';
 import { DATA_TYPES } from '../symbols/data-type';
 import { createArgument } from '../symbols/symbol-argument';
 import type { ExtraFieldsProps } from '../symbols/symbol-kind';
@@ -40,6 +41,7 @@ export function UiTypeFields({
             </NativeSelectOption>
           ))}
         </NativeSelect>
+        <CompilerTypeWarning value={draft.variableType} />
       </div>
       <CheckboxField
         label="RequireInitializer"
@@ -51,6 +53,7 @@ export function UiTypeFields({
         value={draft.initializerArguments}
         onChange={(value) => onChange({ initializerArguments: value })}
         create={createArgument}
+        warnCompilerTypes
       />
     </>
   );
