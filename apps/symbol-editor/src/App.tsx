@@ -1,6 +1,6 @@
 import { HashRouter, Navigate, NavLink, Route, Routes } from 'react-router';
 import { VariablesPage } from '@/features/variables/variables-page';
-import { cn } from '@/lib/utils';
+import { cn } from 'cn';
 
 /** シンボルの種類ごとのページ。種類を増やすときはここに追加する。 */
 const PAGES = [
