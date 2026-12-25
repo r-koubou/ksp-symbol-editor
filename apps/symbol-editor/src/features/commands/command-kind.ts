@@ -4,18 +4,18 @@ import {
   type SymbolBase,
 } from '../symbols/symbol-catalog';
 import { normalizeDataTypes } from '../symbols/data-type';
+import {
+  readArgument,
+  summarizeArguments,
+  writeArgument,
+  type SymbolArgument,
+} from '../symbols/symbol-argument';
 import type { SymbolKind } from '../symbols/symbol-kind';
 import { CommandFields } from './command-fields';
 
-export interface CommandArgument {
-  name: string;
-  dataType: string;
-  description: string;
-}
-
 export interface CommandSymbol extends SymbolBase {
   returnType: string;
-  arguments: CommandArgument[];
+  arguments: SymbolArgument[];
 }
 
 export const commandKind: SymbolKind<CommandSymbol> = {
@@ -32,11 +32,7 @@ export const commandKind: SymbolKind<CommandSymbol> = {
       description: item.optionalString('Description'),
       builtIntoVersion: item.string('BuiltIntoVersion'),
       returnType: item.string('ReturnType'),
-      arguments: item.list('Arguments', (argument) => ({
-        name: argument.string('Name'),
-        dataType: argument.string('DataType'),
-        description: argument.optionalString('Description'),
-      })),
+      arguments: item.list('Arguments', readArgument),
     }),
     write: (command) => ({
       Id: command.id,
@@ -45,11 +41,7 @@ export const commandKind: SymbolKind<CommandSymbol> = {
       Description: toDescriptionScalar(command.description),
       BuiltIntoVersion: command.builtIntoVersion,
       ReturnType: command.returnType,
-      Arguments: command.arguments.map((argument) => ({
-        Name: argument.name,
-        DataType: argument.dataType,
-        Description: toDescriptionScalar(argument.description),
-      })),
+      Arguments: command.arguments.map(writeArgument),
     }),
   },
   create: () => createCommand(),
@@ -58,8 +50,7 @@ export const commandKind: SymbolKind<CommandSymbol> = {
     { header: 'ReturnType', value: (command) => command.returnType },
     {
       header: 'Arguments',
-      value: (command) =>
-        command.arguments.map((a) => `${a.name}: ${a.dataType}`).join('\n'),
+      value: (command) => summarizeArguments(command.arguments),
     },
   ],
   ExtraFields: CommandFields,

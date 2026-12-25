@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react';
 import { cn } from 'cn';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
 import {
   Dialog,
   DialogContent,
@@ -14,6 +13,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { CheckboxField } from './checkbox-field';
 import { RequiredError } from './required-error';
 import type { SymbolBase } from './symbol-catalog';
 import type { SymbolKind } from './symbol-kind';
@@ -92,16 +92,11 @@ export function SymbolDialog<T extends SymbolBase>({
             />
             <RequiredError id="symbol-name-error" visible={nameMissing} />
           </div>
-          <div className="flex items-center gap-2">
-            <Checkbox
-              id="symbol-built-in"
-              checked={draft.builtIn}
-              onCheckedChange={(checked) =>
-                update({ builtIn: checked === true } as Partial<T>)
-              }
-            />
-            <Label htmlFor="symbol-built-in">BuiltIn</Label>
-          </div>
+          <CheckboxField
+            label="BuiltIn"
+            checked={draft.builtIn}
+            onChange={(builtIn) => update({ builtIn } as Partial<T>)}
+          />
           <div className="space-y-2">
             <Label htmlFor="symbol-version">BuiltIntoVersion</Label>
             <Input

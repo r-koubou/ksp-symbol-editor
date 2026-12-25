@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type ComponentType, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -10,24 +10,32 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { normalizeDataTypes } from '../symbols/data-type';
-import { DataTypeField } from '../symbols/data-type-field';
-import { RequiredError } from '../symbols/required-error';
-import type { CommandArgument } from './command-kind';
+import { normalizeDataTypes } from './data-type';
+import { DataTypeField } from './data-type-field';
+import { RequiredError } from './required-error';
+import type { SymbolArgument } from './symbol-argument';
 
-interface ArgumentDialogProps {
-  initial: CommandArgument;
-  isNew: boolean;
-  onSubmit: (argument: CommandArgument) => void;
-  onClose: () => void;
+export interface ArgumentExtraFieldsProps<A> {
+  draft: A;
+  onChange: (changes: Partial<A>) => void;
 }
 
-export function ArgumentDialog({
+interface ArgumentDialogProps<A extends SymbolArgument> {
+  initial: A;
+  isNew: boolean;
+  onSubmit: (argument: A) => void;
+  onClose: () => void;
+  /** 種類に固有の入力欄 */
+  ExtraFields?: ComponentType<ArgumentExtraFieldsProps<A>>;
+}
+
+export function ArgumentDialog<A extends SymbolArgument>({
   initial,
   isNew,
   onSubmit,
   onClose,
-}: ArgumentDialogProps) {
+  ExtraFields,
+}: ArgumentDialogProps<A>) {
   const [draft, setDraft] = useState(initial);
   const [submitted, setSubmitted] = useState(false);
   const name = draft.name.trim();
@@ -77,6 +85,12 @@ export function ArgumentDialog({
             onChange={(value) => setDraft({ ...draft, dataType: value })}
             showErrors={submitted}
           />
+          {ExtraFields && (
+            <ExtraFields
+              draft={draft}
+              onChange={(changes) => setDraft({ ...draft, ...changes })}
+            />
+          )}
           <div className="space-y-2">
             <Label htmlFor="argument-description">Description</Label>
             <Textarea

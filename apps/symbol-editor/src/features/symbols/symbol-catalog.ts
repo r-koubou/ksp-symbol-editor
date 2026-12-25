@@ -55,7 +55,9 @@ export class ItemReader {
     return this.optionalString(key);
   }
 
-  optionalString(key: string): string {
+  /** プロパティ自体がなければ fallback を返す */
+  optionalString(key: string, fallback = ''): string {
+    if (!this.#has(key)) return fallback;
     const value = this.#get(key) ?? '';
     if (typeof value === 'string') return value;
     this.#report(`"${key}" must be a string.`);
@@ -72,7 +74,7 @@ export class ItemReader {
   }
 
   list<T>(key: string, readItem: (item: ItemReader) => T): T[] {
-    const value = this.#get(key);
+    const value = this.#has(key) ? this.#get(key) : undefined;
     if (!Array.isArray(value)) {
       this.#report(`"${key}" must be a list.`);
       return [];
@@ -103,7 +105,7 @@ export class ItemReader {
 
   #get(key: string): unknown {
     this.#readKeys.add(key);
-    return this.#has(key) ? this.#map[key] : undefined;
+    return this.#map[key];
   }
 
   #report(message: string) {
