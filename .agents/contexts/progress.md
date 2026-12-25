@@ -1,14 +1,13 @@
-# 現在の状態（2026-12-25 15:03 更新）
+# 現在の状態（2026-12-25 15:09 更新）
 
 ## 現状
 
 - `apps/symbol-editor/` に Vite + React + Shadcn UI のアプリを作成済み
-- variable ページで一覧表示、名前での検索、編集、追加、削除、YAML の読み込みと保存ができる
+- variable ページで一覧表示、名前での検索、編集、追加、削除、Bulk Import、YAML の読み込みと保存ができる
 - AGENTS.md のデータ型表記を旧仕様から復元済み
 
 ## 未完了
 
-- variable の Bulk Import（旧エディタにあった機能）
 - command / callback / ui-type のページ
 
 ## 重要な判断・制約（なぜそうなっているか）
@@ -18,8 +17,9 @@
 - YAML の出力形式は旧エディタに合わせている（Description は `""` または `|-`、数値や真偽値に見える文字列はシングルクォート）
 - YAML 内のコメントは保存時に失われる
 - 保存はブラウザのダウンロードで行い、元のファイルは直接上書きしない
+- Bulk Import は、一覧にある名前と重複する行を除いて追加する
 - ルーティングは HashRouter。理由：静的ファイルの配置だけで動作させるため
 
 ## 次回やること
 
-1. variable の Bulk Import、または command / callback / ui-type のページ
+1. command のページ

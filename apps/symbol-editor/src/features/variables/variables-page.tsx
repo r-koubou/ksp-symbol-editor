@@ -6,12 +6,13 @@ import {
   useState,
   type ChangeEvent,
 } from 'react';
-import { FolderOpen, Plus, Save } from 'lucide-react';
+import { FolderOpen, ListPlus, Plus, Save } from 'lucide-react';
 import { toast } from 'sonner';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { downloadText } from '@/lib/download';
+import { BulkImportDialog } from './bulk-import-dialog';
 import {
   CatalogFormatError,
   createVariable,
@@ -57,6 +58,7 @@ export function VariablesPage() {
   // Id が重複していても対象を取り違えないよう、編集対象はオブジェクトで持つ
   const [editing, setEditing] = useState<VariableSymbol | null>(null);
   const [adding, setAdding] = useState<VariableSymbol | null>(null);
+  const [importing, setImporting] = useState(false);
   const [confirmingDiscard, setConfirmingDiscard] = useState(false);
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query);
@@ -83,21 +85,31 @@ export function VariablesPage() {
     }
   }
 
-  function handleAdd(added: VariableSymbol) {
+  function appendVariables(added: VariableSymbol[]) {
     setFile((current) => {
       const base = current ?? NEW_FILE;
       return {
         ...base,
-        variables: [...base.variables, added],
+        variables: [...base.variables, ...added],
         dirty: true,
-        addedIds: new Set(base.addedIds).add(added.id),
-        lastAddedId: added.id,
+        addedIds: new Set([...base.addedIds, ...added.map((v) => v.id)]),
+        lastAddedId: added.at(-1)?.id ?? null,
       };
     });
     // 追加したシンボルが検索条件で隠れないようにする
     setQuery('');
+  }
+
+  function handleAdd(added: VariableSymbol) {
+    appendVariables([added]);
     setAdding(null);
     toast.success(`Added ${added.name}`);
+  }
+
+  function handleImport(imported: VariableSymbol[]) {
+    appendVariables(imported);
+    setImporting(false);
+    toast.success(`Imported ${imported.length} symbols`);
   }
 
   function handleEdit(target: VariableSymbol, edited: VariableSymbol) {
@@ -173,6 +185,10 @@ export function VariablesPage() {
             <Save />
             Save YAML
           </Button>
+          <Button variant="outline" onClick={() => setImporting(true)}>
+            <ListPlus />
+            Bulk import
+          </Button>
           <Button onClick={() => setAdding(createVariable())}>
             <Plus />
             New symbol
@@ -231,6 +247,13 @@ export function VariablesPage() {
           initial={adding}
           onSubmit={handleAdd}
           onClose={() => setAdding(null)}
+        />
+      )}
+      {importing && (
+        <BulkImportDialog
+          existing={file?.variables ?? NEW_FILE.variables}
+          onImport={handleImport}
+          onClose={() => setImporting(false)}
         />
       )}
       {editing && (
