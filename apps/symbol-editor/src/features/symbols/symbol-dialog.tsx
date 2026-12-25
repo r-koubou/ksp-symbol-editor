@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { cn } from 'cn';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -13,33 +14,38 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import type { VariableSymbol } from './variable-catalog';
+import { RequiredError } from './required-error';
+import type { SymbolBase } from './symbol-catalog';
+import type { SymbolKind } from './symbol-kind';
 
-interface VariableDialogProps {
+interface SymbolDialogProps<T extends SymbolBase> {
+  kind: SymbolKind<T>;
   /** 編集前の値。新規追加のときは初期値 */
-  initial: VariableSymbol;
-  onSubmit: (variable: VariableSymbol) => void;
+  initial: T;
+  onSubmit: (symbol: T) => void;
   onClose: () => void;
   /** 既存のシンボルを編集するときだけ指定する */
   onDelete?: () => void;
 }
 
-export function VariableDialog({
+export function SymbolDialog<T extends SymbolBase>({
+  kind,
   initial,
   onSubmit,
   onClose,
   onDelete,
-}: VariableDialogProps) {
+}: SymbolDialogProps<T>) {
   const [draft, setDraft] = useState(initial);
   const [submitted, setSubmitted] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
+  const { ExtraFields, finalizeExtra } = kind;
   const name = draft.name.trim();
   const builtIntoVersion = draft.builtIntoVersion.trim();
   const nameMissing = submitted && name === '';
   const versionMissing = submitted && builtIntoVersion === '';
 
-  function update(changes: Partial<VariableSymbol>) {
+  function update(changes: Partial<T>) {
     setDraft((current) => ({ ...current, ...changes }));
   }
 
@@ -47,13 +53,18 @@ export function VariableDialog({
     event.preventDefault();
     setSubmitted(true);
     if (name === '' || builtIntoVersion === '') return;
-    onSubmit({ ...draft, name, builtIntoVersion });
+    const finalized = finalizeExtra ? finalizeExtra(draft) : draft;
+    if (finalized === null) return;
+    onSubmit({ ...finalized, name, builtIntoVersion });
   }
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent
-        className="max-h-[calc(100dvh-2rem)] overflow-y-auto"
+        className={cn(
+          'max-h-[calc(100dvh-2rem)] overflow-y-auto',
+          ExtraFields && 'sm:max-w-2xl',
+        )}
         // 誤って外側をクリックしたときに入力内容を失わないようにする
         onInteractOutside={(event) => event.preventDefault()}
       >
@@ -65,58 +76,66 @@ export function VariableDialog({
         </DialogHeader>
         <form noValidate className="space-y-5" onSubmit={handleSubmit}>
           <div className="space-y-2">
-            <Label htmlFor="variable-name">Name</Label>
+            <Label htmlFor="symbol-name">Name</Label>
             <Input
-              id="variable-name"
+              id="symbol-name"
               className="font-mono"
-              placeholder="$variable_name"
+              placeholder={kind.namePlaceholder}
               autoComplete="off"
               spellCheck={false}
               value={draft.name}
-              onChange={(event) => update({ name: event.target.value })}
+              onChange={(event) =>
+                update({ name: event.target.value } as Partial<T>)
+              }
               aria-invalid={nameMissing}
-              aria-describedby="variable-name-error"
+              aria-describedby="symbol-name-error"
             />
-            <RequiredError id="variable-name-error" visible={nameMissing} />
+            <RequiredError id="symbol-name-error" visible={nameMissing} />
           </div>
           <div className="flex items-center gap-2">
             <Checkbox
-              id="variable-built-in"
+              id="symbol-built-in"
               checked={draft.builtIn}
               onCheckedChange={(checked) =>
-                update({ builtIn: checked === true })
+                update({ builtIn: checked === true } as Partial<T>)
               }
             />
-            <Label htmlFor="variable-built-in">BuiltIn</Label>
+            <Label htmlFor="symbol-built-in">BuiltIn</Label>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="variable-version">BuiltIntoVersion</Label>
+            <Label htmlFor="symbol-version">BuiltIntoVersion</Label>
             <Input
-              id="variable-version"
+              id="symbol-version"
               placeholder="N/A"
               autoComplete="off"
               value={draft.builtIntoVersion}
               onChange={(event) =>
-                update({ builtIntoVersion: event.target.value })
+                update({ builtIntoVersion: event.target.value } as Partial<T>)
               }
               aria-invalid={versionMissing}
-              aria-describedby="variable-version-error"
+              aria-describedby="symbol-version-error"
             />
-            <RequiredError
-              id="variable-version-error"
-              visible={versionMissing}
-            />
+            <RequiredError id="symbol-version-error" visible={versionMissing} />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="variable-description">Description</Label>
+            <Label htmlFor="symbol-description">Description</Label>
             <Textarea
-              id="variable-description"
+              id="symbol-description"
               className="max-h-80 min-h-32"
               placeholder="(optional)"
               value={draft.description}
-              onChange={(event) => update({ description: event.target.value })}
+              onChange={(event) =>
+                update({ description: event.target.value } as Partial<T>)
+              }
             />
           </div>
+          {ExtraFields && (
+            <ExtraFields
+              draft={draft}
+              onChange={update}
+              showErrors={submitted}
+            />
+          )}
           <DialogFooter>
             {onDelete && (
               <Button
@@ -146,13 +165,5 @@ export function VariableDialog({
         )}
       </DialogContent>
     </Dialog>
-  );
-}
-
-function RequiredError({ id, visible }: { id: string; visible: boolean }) {
-  return (
-    <p id={id} className="text-sm text-destructive empty:hidden">
-      {visible && 'This field is required.'}
-    </p>
   );
 }
