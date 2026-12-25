@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CatalogFormatError,
   filterVariablesByName,
+  parseBulkImport,
   serializeVariableCatalog,
   parseVariableCatalog,
 } from './variable-catalog';
@@ -131,6 +132,23 @@ describe('serializeVariableCatalog', () => {
     expect(parseVariableCatalog(serializeVariableCatalog(catalog))).toEqual(
       catalog,
     );
+  });
+});
+
+describe('parseBulkImport', () => {
+  const { variables } = parseVariableCatalog(VALID_YAML);
+
+  it('reads one trimmed name per line, skipping blanks and duplicates', () => {
+    expect(
+      parseBulkImport('  $B \r\n\r\n$A\n%CC\n$B\n$b\n', variables),
+    ).toEqual({ names: ['$B', '$A', '$b'], duplicateCount: 2 });
+  });
+
+  it('returns nothing for blank text', () => {
+    expect(parseBulkImport(' \n\n', variables)).toEqual({
+      names: [],
+      duplicateCount: 0,
+    });
   });
 });
 

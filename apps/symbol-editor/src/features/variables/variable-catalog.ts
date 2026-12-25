@@ -108,6 +108,23 @@ export function createVariable(): VariableSymbol {
   };
 }
 
+/**
+ * 1 行に 1 つずつ書かれた変数名を取り出す。
+ * 空行は無視し、既存のシンボルや前の行と重複する名前は除く。
+ */
+export function parseBulkImport(
+  text: string,
+  existing: VariableSymbol[],
+): { names: string[]; duplicateCount: number } {
+  const lines = text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line !== '');
+  const existingNames = new Set(existing.map((v) => v.name));
+  const names = [...new Set(lines)].filter((name) => !existingNames.has(name));
+  return { names, duplicateCount: lines.length - names.length };
+}
+
 export function filterVariablesByName(
   variables: VariableSymbol[],
   query: string,
