@@ -240,7 +240,9 @@ Cloudflare Pages でデプロイする。Pages の設定は次のとおり。
 - Build output directory：`apps/symbol-editor/dist`
 - Root directory：空（リポジトリのルート）
 
-Node.js と pnpm のバージョンは、スクリプトが `.prototools` から読み取る。Pages 側での指定は不要。
+スクリプトは proto をインストールし、`proto install` で `.prototools` に書かれたバージョンの Node.js と pnpm を用意する。Pages 側でのバージョン指定は不要。
+
+`.prototools` の `proto` は `latest` にせず、バージョンを固定する。proto の更新でビルドが突然失敗するのを防ぐため。
 
 </web-application-overview>
 

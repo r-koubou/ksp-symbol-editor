@@ -1,4 +1,4 @@
-# 現在の状態（2026-12-25 22:48 更新）
+# 現在の状態（2026-12-25 23:19 更新）
 
 ## 現状
 
@@ -8,7 +8,7 @@
 - 種類に共通する処理は `src/features/symbols/`、種類に固有の定義は `src/features/<種類>/` にある
 - KSPCompiler（develop, 9937a0b）の `Data/Symbols` を読み込んで保存し、KSPCompiler のインポーターで元と同じデータとして読めることを確認済み
 - シンボルデータとアプリケーションの仕様は AGENTS.md にまとめてある
-- Cloudflare Pages 用のビルドスクリプト `scripts/build-pages.sh` を作成済み
+- Cloudflare Pages 用のビルドスクリプト `scripts/build-pages.sh` を作成済み。proto で Node.js と pnpm を用意する
 
 ## 未完了
 
