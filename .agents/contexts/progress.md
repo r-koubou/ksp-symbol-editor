@@ -1,16 +1,17 @@
-# 現在の状態（2026-12-25 16:52 更新）
+# 現在の状態（2026-12-25 17:07 更新）
 
 ## 現状
 
 - `apps/symbol-editor/` に Vite + React + Shadcn UI のアプリを作成済み
-- variable と command のページで一覧表示、名前での検索、編集、追加、削除、Bulk Import、YAML の読み込みと保存ができる
-- command ページでは ReturnType と Arguments（追加、編集、削除、並べ替え）も編集できる
-- 種類に共通する処理は `src/features/symbols/`、種類に固有の定義は `src/features/variables/` と `src/features/commands/` にある
+- variable / command / callback / ui-type の全ページで一覧表示、名前での検索、編集、追加、削除、Bulk Import、YAML の読み込みと保存ができる
+- 引数（追加、編集、削除、並べ替え）など、種類に固有の項目も編集できる
+- 種類に共通する処理は `src/features/symbols/`、種類に固有の定義は `src/features/<種類>/` にある
 - AGENTS.md のデータ型表記を旧仕様から復元済み
 
 ## 未完了
 
-- callback / ui-type のページ
+- 実際のシンボルデータと KSPCompiler（YamlDotNet）での読み込み確認
+- Cloudflare Pages のビルド設定
 
 ## 重要な判断・制約（なぜそうなっているか）
 
@@ -26,4 +27,4 @@
 
 ## 次回やること
 
-1. callback のページ（スキーマは `main` の `docs/specs/yaml-data-schema/callback-schema.yaml`）
+1. 実際のシンボルデータでの確認結果に応じた修正
