@@ -1,4 +1,5 @@
 import { HashRouter, Navigate, NavLink, Route, Routes } from 'react-router';
+import { Toaster } from 'sonner';
 import { VariablesPage } from '@/features/variables/variables-page';
 import { cn } from 'cn';
 
@@ -40,6 +41,7 @@ export function App() {
           <Route path="*" element={<Navigate to="/variables" replace />} />
         </Routes>
       </main>
+      <Toaster richColors />
     </HashRouter>
   );
 }

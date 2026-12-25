@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CatalogFormatError,
   filterVariablesByName,
+  serializeVariableCatalog,
   parseVariableCatalog,
 } from './variable-catalog';
 
@@ -82,6 +83,55 @@ describe('parseVariableCatalog', () => {
       expect(issuesOf(text)).not.toEqual([]);
     },
   );
+});
+
+describe('serializeVariableCatalog', () => {
+  it('writes the layout used by the existing data files', () => {
+    expect(serializeVariableCatalog(parseVariableCatalog(VALID_YAML))).toBe(
+      VALID_YAML.replace('BuiltIntoVersion: 5.10', "BuiltIntoVersion: '5.10'"),
+    );
+  });
+
+  it('writes an empty catalog that can be read back', () => {
+    const catalog = { formatVersion: '1.0.0', variables: [] };
+    expect(parseVariableCatalog(serializeVariableCatalog(catalog))).toEqual(
+      catalog,
+    );
+  });
+
+  it.each([
+    'yes',
+    'null',
+    '~',
+    '0x10',
+    '1:30',
+    '?REAL_ARRAY',
+    '!STRING_ARRAY',
+    '@text',
+    "it's # not: a comment",
+    '- item',
+    '  indented first line\nsecond',
+    'trailing newline\n',
+    'line\n\n\nafter blank lines',
+    'long '.repeat(50) + 'end',
+    '日本語の説明',
+  ])('preserves %j', (text) => {
+    const catalog = {
+      formatVersion: '1.0.0',
+      variables: [
+        {
+          id: '11111111-1111-1111-1111-111111111111',
+          name: text,
+          builtIn: true,
+          description: text,
+          builtIntoVersion: text,
+        },
+      ],
+    };
+    expect(parseVariableCatalog(serializeVariableCatalog(catalog))).toEqual(
+      catalog,
+    );
+  });
 });
 
 describe('filterVariablesByName', () => {
