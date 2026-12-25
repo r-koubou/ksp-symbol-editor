@@ -79,13 +79,16 @@ export function SymbolTable<T extends SymbolBase>({
                   key={header}
                   className="align-top font-mono whitespace-pre-line"
                 >
-                  {value(symbol)}
+                  {/* 空白のない長いデータ型でも折り返し、Description の幅を確保する */}
+                  <div className="w-max max-w-72 wrap-anywhere">
+                    {value(symbol)}
+                  </div>
                 </TableCell>
               ))}
               <TableCell className="align-top">
                 {symbol.builtIn ? 'Yes' : 'No'}
               </TableCell>
-              <TableCell className="align-top">
+              <TableCell className="align-top whitespace-normal">
                 {symbol.builtIntoVersion}
               </TableCell>
               <TableCell className="min-w-64 align-top whitespace-pre-line text-muted-foreground">
