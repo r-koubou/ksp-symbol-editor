@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   CatalogFormatError,
-  filterVariablesByName,
+  filterByName,
   parseBulkImport,
-  serializeVariableCatalog,
-  parseVariableCatalog,
-} from './variable-catalog';
+  parseCatalog,
+  serializeCatalog,
+} from '../symbols/symbol-catalog';
+import { variableKind } from './variable-kind';
 
 const VALID_YAML = `FormatVersion: 1.0.0
 Data:
@@ -24,9 +25,11 @@ Data:
     BuiltIntoVersion: N/A
 `;
 
+const parse = (text: string) => parseCatalog(text, variableKind.codec);
+
 function issuesOf(text: string): string[] {
   try {
-    parseVariableCatalog(text);
+    parse(text);
   } catch (error) {
     if (error instanceof CatalogFormatError) return error.issues;
     throw error;
@@ -34,11 +37,11 @@ function issuesOf(text: string): string[] {
   return [];
 }
 
-describe('parseVariableCatalog', () => {
+describe('parseCatalog', () => {
   it('reads every field without converting number-like strings', () => {
-    expect(parseVariableCatalog(VALID_YAML)).toEqual({
+    expect(parse(VALID_YAML)).toEqual({
       formatVersion: '1.0.0',
-      variables: [
+      symbols: [
         {
           id: '11111111-1111-1111-1111-111111111111',
           name: '$ENGINE_PAR_VOLUME',
@@ -58,13 +61,11 @@ describe('parseVariableCatalog', () => {
   });
 
   it('accepts CRLF, an empty list and a missing Description', () => {
-    expect(
-      parseVariableCatalog('FormatVersion: 1.0.0\r\nData: []\r\n').variables,
-    ).toEqual([]);
+    expect(parse('FormatVersion: 1.0.0\r\nData: []\r\n').symbols).toEqual([]);
     const yaml = VALID_YAML.replace('    Description: ""\n', '');
-    expect(
-      parseVariableCatalog(yaml.replaceAll('\n', '\r\n')).variables,
-    ).toEqual(parseVariableCatalog(VALID_YAML).variables);
+    expect(parse(yaml.replaceAll('\n', '\r\n')).symbols).toEqual(
+      parse(VALID_YAML).symbols,
+    );
   });
 
   it('reports the location of missing, unknown and invalid properties', () => {
@@ -73,8 +74,8 @@ describe('parseVariableCatalog', () => {
       .replace('Description: ""', 'ReturnType: I');
     expect(issuesOf(yaml)).toEqual([
       'Data[0]: "Name" is required.',
-      'Data[1]: unknown property "ReturnType".',
       'Data[1]: "BuiltIn" must be true or false.',
+      'Data[1]: unknown property "ReturnType".',
     ]);
   });
 
@@ -86,16 +87,16 @@ describe('parseVariableCatalog', () => {
   );
 });
 
-describe('serializeVariableCatalog', () => {
+describe('serializeCatalog', () => {
   it('writes the layout used by the existing data files', () => {
-    expect(serializeVariableCatalog(parseVariableCatalog(VALID_YAML))).toBe(
+    expect(serializeCatalog(parse(VALID_YAML), variableKind.codec)).toBe(
       VALID_YAML.replace('BuiltIntoVersion: 5.10', "BuiltIntoVersion: '5.10'"),
     );
   });
 
   it('writes an empty catalog that can be read back', () => {
-    const catalog = { formatVersion: '1.0.0', variables: [] };
-    expect(parseVariableCatalog(serializeVariableCatalog(catalog))).toEqual(
+    const catalog = { formatVersion: '1.0.0', symbols: [] };
+    expect(parse(serializeCatalog(catalog, variableKind.codec))).toEqual(
       catalog,
     );
   });
@@ -119,7 +120,7 @@ describe('serializeVariableCatalog', () => {
   ])('preserves %j', (text) => {
     const catalog = {
       formatVersion: '1.0.0',
-      variables: [
+      symbols: [
         {
           id: '11111111-1111-1111-1111-111111111111',
           name: text,
@@ -129,14 +130,14 @@ describe('serializeVariableCatalog', () => {
         },
       ],
     };
-    expect(parseVariableCatalog(serializeVariableCatalog(catalog))).toEqual(
+    expect(parse(serializeCatalog(catalog, variableKind.codec))).toEqual(
       catalog,
     );
   });
 });
 
 describe('parseBulkImport', () => {
-  const { variables } = parseVariableCatalog(VALID_YAML);
+  const { symbols: variables } = parse(VALID_YAML);
 
   it('reads one trimmed name per line, skipping blanks and duplicates', () => {
     expect(
@@ -152,17 +153,15 @@ describe('parseBulkImport', () => {
   });
 });
 
-describe('filterVariablesByName', () => {
-  const { variables } = parseVariableCatalog(VALID_YAML);
+describe('filterByName', () => {
+  const { symbols: variables } = parse(VALID_YAML);
 
   it('matches part of the name, ignoring case', () => {
-    expect(filterVariablesByName(variables, ' par_vol ')).toEqual([
-      variables[0],
-    ]);
-    expect(filterVariablesByName(variables, 'none')).toEqual([]);
+    expect(filterByName(variables, ' par_vol ')).toEqual([variables[0]]);
+    expect(filterByName(variables, 'none')).toEqual([]);
   });
 
   it('returns everything for an empty query', () => {
-    expect(filterVariablesByName(variables, ' ')).toEqual(variables);
+    expect(filterByName(variables, ' ')).toEqual(variables);
   });
 });

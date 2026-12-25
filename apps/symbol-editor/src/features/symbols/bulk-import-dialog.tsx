@@ -10,23 +10,22 @@ import {
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import {
-  createVariable,
-  parseBulkImport,
-  type VariableSymbol,
-} from './variable-catalog';
+import { parseBulkImport, type SymbolBase } from './symbol-catalog';
+import type { SymbolKind } from './symbol-kind';
 
-interface BulkImportDialogProps {
-  existing: VariableSymbol[];
-  onImport: (variables: VariableSymbol[]) => void;
+interface BulkImportDialogProps<T extends SymbolBase> {
+  kind: SymbolKind<T>;
+  existing: T[];
+  onImport: (symbols: T[]) => void;
   onClose: () => void;
 }
 
-export function BulkImportDialog({
+export function BulkImportDialog<T extends SymbolBase>({
+  kind,
   existing,
   onImport,
   onClose,
-}: BulkImportDialogProps) {
+}: BulkImportDialogProps<T>) {
   const [text, setText] = useState('');
   const { names, duplicateCount } = useMemo(
     () => parseBulkImport(text, existing),
@@ -35,13 +34,7 @@ export function BulkImportDialog({
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    onImport(
-      names.map((name) => ({
-        ...createVariable(),
-        name,
-        description: `Built-in Variable: ${name}`,
-      })),
-    );
+    onImport(names.map(kind.createFromName));
   }
 
   return (
@@ -54,17 +47,17 @@ export function BulkImportDialog({
         <DialogHeader>
           <DialogTitle>Bulk import</DialogTitle>
           <DialogDescription>
-            Enter one variable name per line. Names already in the list are
+            Enter one {kind.noun} name per line. Names already in the list are
             skipped.
           </DialogDescription>
         </DialogHeader>
         <form className="space-y-5" onSubmit={handleSubmit}>
           <div className="space-y-2">
-            <Label htmlFor="bulk-import-names">Variable names</Label>
+            <Label htmlFor="bulk-import-names">Names</Label>
             <Textarea
               id="bulk-import-names"
               className="h-64 font-mono"
-              placeholder={'$VARIABLE_A\n%VARIABLE_B'}
+              placeholder={kind.namePlaceholder}
               spellCheck={false}
               value={text}
               onChange={(event) => setText(event.target.value)}
