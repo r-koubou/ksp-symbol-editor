@@ -213,7 +213,6 @@ Data:
 ### ディレクトリ構成
 
 - `apps/symbol-editor/`：アプリケーション。構成と開発コマンドは同じ場所の `README.md` を参照
-- `scripts/build-pages.sh`：Cloudflare Pages のビルドコマンド
 - `.agents/contexts/progress.md`：現在の進捗と、実装上の判断
 - `.agents/tasks/current.md`：今回のタスク
 
@@ -222,27 +221,36 @@ Data:
 ## 開発環境
 
 moonrepo proto を用いて開発環境を構築する。
-`.prototools` には使用する開発ツール・バージョン指定の情報を記述している。
+
+Node.js と pnpm のバージョンは、ローカル環境と Cloudflare Pages で共有できるよう、`apps/symbol-editor/` の次のファイルで指定する。
+
+- Node.js：`.nvmrc`
+- pnpm：`package.json` の `packageManager`
+
+proto は、同じ階層では `.prototools` の指定をこれらのファイルより優先する。バージョンの指定が重複しないよう、`.prototools` には proto 自体のバージョンだけを記述する。
 
 ### pnpm の使用
 
-npm ではなく、pnpm を用いるよう .prototools に設定している。
+npm ではなく、pnpm を用いる。
 
 ### 開発環境のセットアップ
 
-`proto install`
+proto は `.nvmrc` と `package.json` を実行したディレクトリでだけ探すため、`apps/symbol-editor/` で実行する。
+
+```sh
+cd apps/symbol-editor
+proto install
+```
 
 ## デプロイ
 
 Cloudflare Pages でデプロイする。Pages の設定は次のとおり。
 
-- Build command：`bash scripts/build-pages.sh`
-- Build output directory：`apps/symbol-editor/dist`
-- Root directory：空（リポジトリのルート）
+- Root directory：`apps/symbol-editor`
+- Build command：`pnpm build`
+- Build output directory：`dist`
 
-スクリプトは proto をインストールし、`proto install` で `.prototools` に書かれたバージョンの Node.js と pnpm を用意する。Pages 側でのバージョン指定は不要。
-
-`.prototools` の `proto` は `latest` にせず、バージョンを固定する。proto の更新でビルドが突然失敗するのを防ぐため。
+依存関係は Pages が自動でインストールする。Node.js のバージョンは `.nvmrc` から決まる。pnpm は、Pages に入っている版が `packageManager` に書かれた版へ自動で切り替わる。
 
 </web-application-overview>
 
