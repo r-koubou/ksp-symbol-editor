@@ -250,7 +250,7 @@ Cloudflare Pages でデプロイする。Pages の設定は次のとおり。
 - Build command：`pnpm build`
 - Build output directory：`dist`
 
-依存関係は Pages が自動でインストールする。Node.js のバージョンは `.nvmrc` から決まる。pnpm は、Pages に入っている版が `packageManager` に書かれた版へ自動で切り替わる。
+依存関係は Pages が自動でインストールする。Node.js は `.nvmrc`、pnpm は `packageManager` に書かれたバージョンが使われる。
 
 </web-application-overview>
 
