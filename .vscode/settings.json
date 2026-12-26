@@ -1,0 +1,14 @@
+{
+	"files.associations": {
+		"wrangler.json": "jsonc"
+	},
+    "[javascript][typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[json]": {
+        "editor.quickSuggestions": {
+            "strings": true
+        },
+        "editor.defaultFormatter": "vscode.json-language-features"
+    }
+}
