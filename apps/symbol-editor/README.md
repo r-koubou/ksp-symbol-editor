@@ -5,9 +5,10 @@ variable / command / callback / ui-type の 4 種類について、一覧表示�
 
 ## 開発
 
-リポジトリのルートで `proto install` を実行してから、このディレクトリで次を実行する。
+このディレクトリで次を実行する。
 
 ```sh
+proto install
 pnpm install
 pnpm dev
 ```

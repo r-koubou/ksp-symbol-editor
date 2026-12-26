@@ -1,4 +1,4 @@
-# 現在の状態（2026-12-25 23:19 更新）
+# 現在の状態（2026-12-27 00:21 更新）
 
 ## 現状
 
@@ -8,11 +8,12 @@
 - 種類に共通する処理は `src/features/symbols/`、種類に固有の定義は `src/features/<種類>/` にある
 - KSPCompiler（develop, 9937a0b）の `Data/Symbols` を読み込んで保存し、KSPCompiler のインポーターで元と同じデータとして読めることを確認済み
 - シンボルデータとアプリケーションの仕様は AGENTS.md にまとめてある
-- Cloudflare Pages 用のビルドスクリプト `scripts/build-pages.sh` を作成済み。proto で Node.js と pnpm を用意する
+- Node.js と pnpm のバージョンは `apps/symbol-editor/` の `.nvmrc` と `package.json` で指定し、ローカル環境と Cloudflare Pages で共有する
+- Cloudflare Pages の設定を変更し、プレビューデプロイで Node.js 26.15.1 と pnpm 12.30.1 が使われること、アプリが表示されることを確認済み
 
 ## 未完了
 
-- Cloudflare Pages の管理画面で、ビルド設定を AGENTS.md の「デプロイ」の値に変更する（人間が行う）
+- `refactor/refine` の `main` へのマージ。`main` には `apps/symbol-editor` がまだないため、それまで Cloudflare Pages での `main` のビルドは失敗する
 
 ## 重要な判断・制約（なぜそうなっているか）
 
@@ -30,4 +31,4 @@
 
 ## 次回やること
 
-1. Cloudflare Pages の設定変更後、デプロイされたアプリの動作確認
+1. `refactor/refine` を `main` にマージし、本番のデプロイを確認する
