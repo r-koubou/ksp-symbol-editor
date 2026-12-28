@@ -7,6 +7,8 @@ This software depends following software, libraries to work.
 
 https://github.com/joe-bell/cva
 
+Class Variance Authority
+
 ```
                                  Apache License
                            Version 2.0, January 2004
@@ -206,6 +208,8 @@ https://github.com/joe-bell/cva
 
 https://github.com/lukeed/clsx
 
+A tiny (239B) utility for constructing `className` strings conditionally.
+
 ```
 MIT License
 
@@ -223,6 +227,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ### cn
 
 https://github.com/shadcn-ui/cn
+
+cn is a new engine for Tailwind class merging and conflict resolution.
 
 ```
 MIT License
@@ -254,6 +260,8 @@ SOFTWARE.
 
 https://github.com/DefinitelyTyped/DefinitelyTyped
 
+The repository for high quality TypeScript type definitions.
+
 ```
     MIT License
 
@@ -284,6 +292,8 @@ https://github.com/DefinitelyTyped/DefinitelyTyped
 
 https://github.com/theKashey/get-nonce
 
+just returns nonce
+
 ```
 MIT License
 
@@ -313,6 +323,8 @@ SOFTWARE.
 ### Lucide (lucide-react)
 
 https://github.com/lucide-icons/lucide
+
+Beautiful & consistent icon toolkit made by the community.
 
 ```
 ISC License
@@ -366,6 +378,8 @@ SOFTWARE.
 
 https://github.com/oxc-project/oxc
 
+⚓ A collection of high-performance JavaScript tools.
+
 ```
 MIT License
 
@@ -397,6 +411,8 @@ SOFTWARE.
 
 https://github.com/prettier/prettier
 
+Prettier is an opinionated code formatter.
+
 ```
 Copyright © James Long and contributors
 
@@ -412,6 +428,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ### Radix Primitives (radix-ui, @radix-ui/*)
 
 https://github.com/radix-ui/primitives
+
+Radix Primitives is an open-source UI component library for building high-quality, accessible design systems and web apps.
 
 ```
 MIT License
@@ -443,6 +461,8 @@ SOFTWARE.
 
 https://github.com/react/react
 
+The library for web and native user interfaces.
+
 ```
 MIT License
 
@@ -472,6 +492,8 @@ SOFTWARE.
 ### react-remove-scroll
 
 https://github.com/theKashey/react-remove-scroll
+
+Removes and disables 📜in a "React" way
 
 ```
 MIT License
@@ -503,6 +525,8 @@ SOFTWARE.
 
 https://github.com/theKashey/react-remove-scroll-bar
 
+Remove document scroll bar.
+
 ```
 MIT License
 
@@ -532,6 +556,8 @@ SOFTWARE.
 ### React Router (react-router)
 
 https://github.com/remix-run/react-router
+
+Declarative routing for React
 
 ```
 MIT License
@@ -565,6 +591,8 @@ SOFTWARE.
 
 https://github.com/theKashey/react-style-singleton
 
+Simple stylesheet manager for good libraries
+
 ```
 MIT License
 
@@ -594,6 +622,8 @@ SOFTWARE.
 ### shadcn/ui
 
 https://github.com/shadcn-ui/ui
+
+Composable, accessible components with thoughtful defaults.
 
 ```
 MIT License
@@ -625,6 +655,8 @@ SOFTWARE.
 
 https://github.com/emilkowalski/sonner
 
+An opinionated toast component for React.
+
 ```
 MIT License
 
@@ -654,6 +686,8 @@ SOFTWARE.
 ### Tailwind CSS (tailwindcss, @tailwindcss/vite)
 
 https://github.com/tailwindlabs/tailwindcss
+
+A utility-first CSS framework for rapid UI development.
 
 ```
 MIT License
@@ -685,6 +719,8 @@ SOFTWARE.
 
 https://github.com/microsoft/tslib
 
+Runtime library for TypeScript helpers.
+
 ```
 Copyright (c) Microsoft Corporation.
 
@@ -705,6 +741,8 @@ PERFORMANCE OF THIS SOFTWARE.
 ### tw-animate-css
 
 https://github.com/Wombosvideo/tw-animate-css
+
+TailwindCSS v4.0 compatible replacement for `tailwindcss-animate`
 
 ```
 MIT License
@@ -735,6 +773,8 @@ SOFTWARE.
 ### TypeScript
 
 https://github.com/microsoft/TypeScript
+
+TypeScript is a superset of JavaScript that compiles to clean JavaScript output.
 
 ```
 Apache License
@@ -800,6 +840,8 @@ END OF TERMS AND CONDITIONS
 
 https://github.com/theKashey/use-callback-ref
 
+🤙The same useRef, but it will callback
+
 ```
 MIT License
 
@@ -829,6 +871,8 @@ SOFTWARE.
 ### use-sidecar
 
 https://github.com/theKashey/use-sidecar
+
+Another way to code splitting
 
 ```
 MIT License
@@ -860,6 +904,8 @@ SOFTWARE.
 
 https://github.com/vitejs/vite
 
+Next generation frontend tooling.
+
 ```
 MIT License
 
@@ -889,6 +935,8 @@ SOFTWARE.
 ### @vitejs/plugin-react
 
 https://github.com/vitejs/vite-plugin-react
+
+The all-in-one Vite plugin for React projects.
 
 ```
 MIT License
@@ -920,6 +968,8 @@ SOFTWARE.
 
 https://github.com/vitest-dev/vitest
 
+Next generation testing framework powered by Vite.
+
 ```
 MIT License
 
@@ -949,6 +999,8 @@ SOFTWARE.
 ### yaml
 
 https://github.com/eemeli/yaml
+
+YAML parser and serialiser for JavaScript
 
 ```
 Copyright Eemeli Aro <eemeli@gmail.com>
