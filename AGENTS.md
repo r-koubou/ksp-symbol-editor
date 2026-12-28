@@ -252,6 +252,60 @@ Cloudflare Pages でデプロイする。Pages の設定は次のとおり。
 
 依存関係は Pages が自動でインストールする。Node.js は `.nvmrc`、pnpm は `packageManager` に書かれたバージョンが使われる。
 
+## ライセンス
+
+アプリケーションのライセンスは MIT とし、本文を `LICENSE` に置く。依存するソフトウェアの帰属表記は `NOTICE.md` に置く。
+
+### 依存関係を追加、削除したとき
+
+同じ変更の中で `NOTICE.md` も更新する。
+
+1. `apps/symbol-editor/` で `pnpm licenses list` を実行し、間接的な依存関係も含めて、MIT ライセンスの適用と競合するものがないか確認する。競合する場合は、追加せずに人間に確認する
+2. 「記載する対象」に従って `NOTICE.md` の項目を追加、削除する。間接的な依存関係の増減も反映する
+
+### 記載する対象
+
+- `package.json` の `dependencies` と `devDependencies` のすべて
+- ビルド結果に含まれる間接的な依存関係。`pnpm exec vite build --sourcemap --outDir <一時ディレクトリ>` で出力したソースマップの `sources` で確認する
+- コードをコピーして使っているもの（`src/components/ui/` の元になった shadcn/ui など）
+
+### NOTICE.md の書式
+
+````markdown
+Dependency third party software / libraries
+===========================================
+
+This software depends following software, libraries to work.
+
+### Software A
+
+{リポジトリURL}
+
+{ソフトウェアの概要説明文の冒頭の1文。見つからない場合は省略}
+
+```
+{ライセンス条項本文}
+```
+
+---
+
+### Software B
+
+{リポジトリURL}
+
+{ソフトウェアの概要説明文の冒頭の1文。見つからない場合は省略}
+
+```
+{ライセンス条項本文}
+```
+````
+
+- 項目は名前のアルファベット順に並べる。大文字と小文字は区別せず、空白と記号は無視する
+- 同じリポジトリのパッケージは 1 項目にまとめ、見出しにパッケージ名を併記する。例：`React (react, react-dom, scheduler)`
+- 概要説明文は、GitHub リポジトリの概要説明欄（About）から原文のまま転記する。ない場合は README.md から転記する
+- ライセンス条項本文は、インストールしたパッケージに同梱されたファイルから、著作権表示も含めて原文のまま転記する。同梱されていない場合は、リポジトリのファイルを使う
+- Vite や Vitest のように、同梱する他のライブラリの条項も同じファイルに書かれている場合は、本体の条項だけを載せる
+
 </web-application-overview>
 
 </project>

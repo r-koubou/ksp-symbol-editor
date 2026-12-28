@@ -11,7 +11,7 @@
 - Node.js と pnpm のバージョンは `apps/symbol-editor/` の `.nvmrc` と `package.json` で指定し、ローカル環境と Cloudflare Pages で共有する
 - Cloudflare Pages の設定を変更し、プレビューデプロイで Node.js 26.15.1 と pnpm 12.30.1 が使われること、アプリが表示されることを確認済み
 - `refactor/refine` は `main` にマージ済み
-- ライセンスは MIT（`LICENSE`）。依存ライブラリの帰属表記は `NOTICE.md` にある
+- ライセンスは MIT（`LICENSE`）。依存ライブラリの帰属表記は `NOTICE.md` にある。更新方法は AGENTS.md にまとめてある
 
 ## 未完了
 
@@ -30,7 +30,6 @@
 - 保存はブラウザのダウンロードで行い、元のファイルは直接上書きしない
 - Bulk Import は、一覧にある名前と重複する行を除いて追加する
 - ルーティングは HashRouter。理由：静的ファイルの配置だけで動作させるため
-- `NOTICE.md` には、`package.json` に書いた依存関係、ビルド結果に含まれる間接的な依存関係、`src/components/ui/` の元になった shadcn/ui を載せる。依存関係を追加・削除したときは更新する
 
 ## 次回やること
 
