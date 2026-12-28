@@ -1,5 +1,13 @@
 import { cn } from 'cn';
-import { HashRouter, Navigate, NavLink, Route, Routes } from 'react-router';
+import { lazy, Suspense } from 'react';
+import {
+  HashRouter,
+  Link,
+  Navigate,
+  NavLink,
+  Route,
+  Routes,
+} from 'react-router';
 import { Toaster } from 'sonner';
 import { callbackKind } from '@/features/callbacks/callback-kind';
 import { commandKind } from '@/features/commands/command-kind';
@@ -9,6 +17,11 @@ import { SymbolsPage } from '@/features/symbols/symbols-page';
 import { useSymbolFile } from '@/features/symbols/use-symbol-file';
 import { uiTypeKind } from '@/features/ui-types/ui-type-kind';
 import { variableKind } from '@/features/variables/variable-kind';
+
+const REPOSITORY_URL = 'https://github.com/r-koubou/ksp-symbol-editor';
+
+// 帰属表記の本文は長いため、表示するときに読み込む
+const LicensesPage = lazy(() => import('@/features/licenses/licenses-page'));
 
 export function App() {
   // シンボルの種類ごとのページ
@@ -42,6 +55,23 @@ export function App() {
               </NavLink>
             ))}
           </nav>
+          {/* 一覧が長くても見つけられるよう、フッターではなくヘッダーに置く */}
+          <div className="flex gap-4 text-sm text-muted-foreground sm:ml-auto">
+            <Link
+              to="/licenses"
+              className="hover:text-foreground hover:underline"
+            >
+              Licenses
+            </Link>
+            <a
+              href={REPOSITORY_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-foreground hover:underline"
+            >
+              GitHub
+            </a>
+          </div>
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6">
@@ -49,6 +79,14 @@ export function App() {
           {pages.map(({ path, element }) => (
             <Route key={path} path={path} element={element} />
           ))}
+          <Route
+            path="/licenses"
+            element={
+              <Suspense>
+                <LicensesPage />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<Navigate to="/variables" replace />} />
         </Routes>
       </main>

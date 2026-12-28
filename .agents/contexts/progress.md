@@ -1,4 +1,4 @@
-# 現在の状態（2026-12-27 00:21 更新）
+# 現在の状態（2026-12-28 17:15 更新）
 
 ## 現状
 
@@ -10,10 +10,12 @@
 - シンボルデータとアプリケーションの仕様は AGENTS.md にまとめてある
 - Node.js と pnpm のバージョンは `apps/symbol-editor/` の `.nvmrc` と `package.json` で指定し、ローカル環境と Cloudflare Pages で共有する
 - Cloudflare Pages の設定を変更し、プレビューデプロイで Node.js 26.15.1 と pnpm 12.30.1 が使われること、アプリが表示されることを確認済み
+- `refactor/refine` は `main` にマージ済み
+- ライセンスは MIT（`LICENSE`）。依存ライブラリの帰属表記は `NOTICE.md` にある。サイトの Licenses ページにも表示する。更新方法は AGENTS.md にまとめてある
 
 ## 未完了
 
-- `refactor/refine` の `main` へのマージ。`main` には `apps/symbol-editor` がまだないため、それまで Cloudflare Pages での `main` のビルドは失敗する
+- 本番のデプロイの確認
 
 ## 重要な判断・制約（なぜそうなっているか）
 
@@ -31,4 +33,4 @@
 
 ## 次回やること
 
-1. `refactor/refine` を `main` にマージし、本番のデプロイを確認する
+1. 本番のデプロイを確認する

@@ -26,4 +26,5 @@ pnpm dev
 - `src/components/ui/`：Shadcn UI のコンポーネント
 - `src/features/symbols/`：すべての種類に共通する画面と、YAML の読み込み・保存処理
 - `src/features/<シンボルの種類>/`：種類に固有の項目の定義 (`SymbolKind`) と入力欄
+- `src/features/licenses/`：リポジトリ直下の `NOTICE.md` を表示するページ
 - `src/App.tsx`：ページの一覧とルーティング
