@@ -3,7 +3,7 @@ Dependency third party software / libraries
 
 This software depends following software, libraries to work.
 
-### class-variance-authority
+## class-variance-authority
 
 https://github.com/joe-bell/cva
 
@@ -204,7 +204,7 @@ Class Variance Authority
 
 ---
 
-### clsx
+## clsx
 
 https://github.com/lukeed/clsx
 
@@ -224,7 +224,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ---
 
-### cn
+## cn
 
 https://github.com/shadcn-ui/cn
 
@@ -256,7 +256,7 @@ SOFTWARE.
 
 ---
 
-### DefinitelyTyped (@types/node, @types/react, @types/react-dom)
+## DefinitelyTyped (@types/node, @types/react, @types/react-dom)
 
 https://github.com/DefinitelyTyped/DefinitelyTyped
 
@@ -288,7 +288,7 @@ The repository for high quality TypeScript type definitions.
 
 ---
 
-### get-nonce
+## get-nonce
 
 https://github.com/theKashey/get-nonce
 
@@ -320,7 +320,7 @@ SOFTWARE.
 
 ---
 
-### Lucide (lucide-react)
+## Lucide (lucide-react)
 
 https://github.com/lucide-icons/lucide
 
@@ -374,7 +374,7 @@ SOFTWARE.
 
 ---
 
-### Oxlint
+## Oxlint
 
 https://github.com/oxc-project/oxc
 
@@ -407,7 +407,7 @@ SOFTWARE.
 
 ---
 
-### Prettier
+## Prettier
 
 https://github.com/prettier/prettier
 
@@ -425,7 +425,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ---
 
-### Radix Primitives (radix-ui, @radix-ui/*)
+## Radix Primitives (radix-ui, @radix-ui/*)
 
 https://github.com/radix-ui/primitives
 
@@ -457,7 +457,7 @@ SOFTWARE.
 
 ---
 
-### React (react, react-dom, scheduler)
+## React (react, react-dom, scheduler)
 
 https://github.com/react/react
 
@@ -489,7 +489,7 @@ SOFTWARE.
 
 ---
 
-### react-remove-scroll
+## react-remove-scroll
 
 https://github.com/theKashey/react-remove-scroll
 
@@ -521,7 +521,7 @@ SOFTWARE.
 
 ---
 
-### react-remove-scroll-bar
+## react-remove-scroll-bar
 
 https://github.com/theKashey/react-remove-scroll-bar
 
@@ -553,7 +553,7 @@ SOFTWARE.
 
 ---
 
-### React Router (react-router)
+## React Router (react-router)
 
 https://github.com/remix-run/react-router
 
@@ -587,7 +587,7 @@ SOFTWARE.
 
 ---
 
-### react-style-singleton
+## react-style-singleton
 
 https://github.com/theKashey/react-style-singleton
 
@@ -619,7 +619,7 @@ SOFTWARE.
 
 ---
 
-### shadcn/ui
+## shadcn/ui
 
 https://github.com/shadcn-ui/ui
 
@@ -651,7 +651,7 @@ SOFTWARE.
 
 ---
 
-### Sonner
+## Sonner
 
 https://github.com/emilkowalski/sonner
 
@@ -683,7 +683,7 @@ SOFTWARE.
 
 ---
 
-### Tailwind CSS (tailwindcss, @tailwindcss/vite)
+## Tailwind CSS (tailwindcss, @tailwindcss/vite)
 
 https://github.com/tailwindlabs/tailwindcss
 
@@ -715,7 +715,7 @@ SOFTWARE.
 
 ---
 
-### tslib
+## tslib
 
 https://github.com/microsoft/tslib
 
@@ -738,7 +738,7 @@ PERFORMANCE OF THIS SOFTWARE.
 
 ---
 
-### tw-animate-css
+## tw-animate-css
 
 https://github.com/Wombosvideo/tw-animate-css
 
@@ -770,7 +770,7 @@ SOFTWARE.
 
 ---
 
-### TypeScript
+## TypeScript
 
 https://github.com/microsoft/TypeScript
 
@@ -836,7 +836,7 @@ END OF TERMS AND CONDITIONS
 
 ---
 
-### use-callback-ref
+## use-callback-ref
 
 https://github.com/theKashey/use-callback-ref
 
@@ -868,7 +868,7 @@ SOFTWARE.
 
 ---
 
-### use-sidecar
+## use-sidecar
 
 https://github.com/theKashey/use-sidecar
 
@@ -900,7 +900,7 @@ SOFTWARE.
 
 ---
 
-### Vite
+## Vite
 
 https://github.com/vitejs/vite
 
@@ -932,7 +932,7 @@ SOFTWARE.
 
 ---
 
-### @vitejs/plugin-react
+## @vitejs/plugin-react
 
 https://github.com/vitejs/vite-plugin-react
 
@@ -964,7 +964,7 @@ SOFTWARE.
 
 ---
 
-### Vitest
+## Vitest
 
 https://github.com/vitest-dev/vitest
 
@@ -996,7 +996,7 @@ SOFTWARE.
 
 ---
 
-### yaml
+## yaml
 
 https://github.com/eemeli/yaml
 

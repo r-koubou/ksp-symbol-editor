@@ -279,7 +279,7 @@ Dependency third party software / libraries
 
 This software depends following software, libraries to work.
 
-### Software A
+## Software A
 
 {リポジトリURL}
 
@@ -291,7 +291,7 @@ This software depends following software, libraries to work.
 
 ---
 
-### Software B
+## Software B
 
 {リポジトリURL}
 
